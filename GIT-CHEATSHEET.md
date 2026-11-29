@@ -22,3 +22,25 @@ Flow: **edit files → `git add` → `git commit`**
 
 Settings in the repo (no `--global`) win over global ones.
 `master` and `main` work the same; `main` matches GitHub.
+
+## 2. Making commits
+
+| Command | What it does |
+|---|---|
+| `git add file.html` | Stage one file for the next commit |
+| `git add .` | Stage every changed and new file in this folder |
+| `git commit -m "Add home page"` | Save the staged changes as a commit |
+| `git commit -am "message"` | Stage all modified tracked files and commit (skips new files) |
+| `git commit --amend -m "New message"` | Fix the last commit's message (only before pushing!) |
+| `git diff` | Show changes not yet staged |
+| `git diff --staged` | Show what will go into the next commit |
+| `git log` | Full history: ID, author, date, message (press `q` to quit) |
+| `git log --oneline` | Short history, one line per commit |
+
+**File states:** untracked (**U**) → staged (**A**) → committed. After an edit: modified (**M**) → staged → committed.
+
+**In `git diff`:** `+` = line added, `-` = line removed.
+
+**Good commit messages** say what the commit does, starting with a verb: "Add intro paragraph", "Fix typo in heading".
+
+**`HEAD -> main`** in the log = "you are here".
