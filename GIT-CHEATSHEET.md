@@ -76,3 +76,24 @@ Settings in the repo (no `--global`) win over global ones.
 4. `git commit -m "Merge ..."` finishes the merge.
 
 To give up instead: `git merge --abort` puts everything back as it was before the merge.
+
+## 4. GitHub: remotes, push, pull, fetch
+
+A **remote** is a copy of the repo on another computer (GitHub). **origin** is its usual nickname.
+
+| Command | What it does |
+|---|---|
+| `git remote add origin https://github.com/you/repo.git` | Connect this repo to a GitHub repo |
+| `git remote -v` | Show remotes and their addresses |
+| `git remote set-url origin <url>` | Fix a wrong remote address |
+| `git push -u origin main` | First push: send `main` and link it to `origin/main` |
+| `git push` | Send new commits (after the first time) |
+| `git fetch` | Download new commits, but don't change your files |
+| `git pull` | `fetch` + `merge`: bring GitHub's commits into your files |
+| `git log --oneline main..origin/main` | Commits on GitHub that you don't have yet |
+
+- `git status` tells you if you're **ahead** (push needed) or **behind** (pull needed).
+- **HTTPS** = sign in once through the browser window. **SSH** = key pair, used by servers and deploys.
+- Create the GitHub repo **empty** (no README) when you already have a local repo.
+- **Habit:** `git pull` before you start work, `git push` when you finish.
+- Never `--amend` a commit you've already pushed.
