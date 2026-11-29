@@ -44,3 +44,35 @@ Settings in the repo (no `--global`) win over global ones.
 **Good commit messages** say what the commit does, starting with a verb: "Add intro paragraph", "Fix typo in heading".
 
 **`HEAD -> main`** in the log = "you are here".
+
+## 3. Branches and merging
+
+| Command | What it does |
+|---|---|
+| `git branch` | List branches (`*` = the one you're on) |
+| `git switch -c new-branch` | Create a branch and switch to it |
+| `git switch main` | Switch to an existing branch |
+| `git merge new-branch` | Bring that branch's commits into the branch you're on |
+| `git branch -d new-branch` | Delete a merged branch (refuses if not merged) |
+| `git log --oneline --all --graph` | Picture of all branches |
+
+- Your files change to match the branch you switch to. Nothing is lost.
+- Uncommitted changes aren't on any branch: they come with you when you switch. Commit first.
+- **Fast-forward**: `main` had nothing new, so Git just moves the label forward.
+- **Merge commit**: both branches had new commits, so Git joins them.
+
+**Fixing a merge conflict** (both branches changed the same line):
+
+1. Open the file and find the markers:
+   ```
+   <<<<<<< HEAD
+   your version (branch you're on)
+   =======
+   their version (branch being merged)
+   >>>>>>> new-branch
+   ```
+2. Edit it to the final version you want and delete all three marker lines.
+3. `git add file.html` marks it resolved.
+4. `git commit -m "Merge ..."` finishes the merge.
+
+To give up instead: `git merge --abort` puts everything back as it was before the merge.
