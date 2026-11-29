@@ -1,0 +1,2 @@
+# Local settings with real passwords - never commit
+config.local.txt
